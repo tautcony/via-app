@@ -191,8 +191,8 @@ export const MacroEditControls: React.FC<{
                 {!isDelaySupported
                   ? t('Upgrade firmware to use delays')
                   : !recordDelays
-                  ? t('Record Delays')
-                  : t('Skip Recording Delays')}
+                    ? t('Record Delays')
+                    : t('Skip Recording Delays')}
               </IconButtonTooltip>
             </IconToggleContainer>
           </MacroControlGroupContainer>

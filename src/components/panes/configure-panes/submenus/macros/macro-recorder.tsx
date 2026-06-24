@@ -31,7 +31,7 @@ import {
   setMacroEditorSettings,
 } from 'src/store/settingsSlice';
 import {useDispatch} from 'react-redux';
-import { useTranslation } from 'react-i18next';
+import {useTranslation} from 'react-i18next';
 
 declare global {
   interface Navigator {
@@ -105,13 +105,16 @@ const smartTransform = (
 };
 
 const componentJoin = (arr: (JSX.Element | null)[], separator: JSX.Element) => {
-  return arr.reduce((acc, next, idx) => {
-    if (idx) {
-      acc.push({...separator, key: idx.toString()});
-    }
-    acc.push(next);
-    return acc;
-  }, [] as (JSX.Element | null)[]);
+  return arr.reduce(
+    (acc, next, idx) => {
+      if (idx) {
+        acc.push({...separator, key: idx.toString()});
+      }
+      acc.push(next);
+      return acc;
+    },
+    [] as (JSX.Element | null)[],
+  );
 };
 
 const KeycodeMap = getKeycodes()
@@ -285,10 +288,10 @@ export const MacroRecorder: React.FC<{
                       </span>,
                     )
                   : Array.isArray(actionArg)
-                  ? actionArg
-                      .map((k) => getSequenceLabel(KeycodeMap[k]) ?? k)
-                      .join(' + ')
-                  : getSequenceLabel(KeycodeMap[actionArg])}
+                    ? actionArg
+                        .map((k) => getSequenceLabel(KeycodeMap[k]) ?? k)
+                        .join(' + ')
+                    : getSequenceLabel(KeycodeMap[actionArg])}
               </Label>
             ) : (
               <WaitInput

@@ -48,10 +48,7 @@ export function setGlobalAmpGain(ampGain: number) {
   // Cancel pending volume automation so rapid slider changes do not stack
   // conflicting ramps on the same GainNode.
   globalAmp.gain.cancelScheduledValues(audioContext.currentTime);
-  globalAmp.gain.setValueAtTime(
-    globalAmp.gain.value,
-    audioContext.currentTime
-  );
+  globalAmp.gain.setValueAtTime(globalAmp.gain.value, audioContext.currentTime);
   globalAmp.gain.linearRampToValueAtTime(
     globalAmpGain,
     audioContext.currentTime + 0.2,
@@ -106,7 +103,8 @@ export class Note {
     }
     const releaseTime = immediate ? 0 : ampRelease;
     const stopTime =
-      Math.max(this.audioContext.currentTime, this.ampSustainTime) + releaseTime;
+      Math.max(this.audioContext.currentTime, this.ampSustainTime) +
+      releaseTime;
     this.osc.stop(stopTime);
     this.amp.gain.linearRampToValueAtTime(0, stopTime);
   }

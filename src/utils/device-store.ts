@@ -164,7 +164,10 @@ export const getThemeModeFromStore = (): 'dark' | 'light' => {
   return deviceStore.get('settings')?.themeMode;
 };
 
-export const getShowSliderValuesModeFromStore = (): 'Slider & Show Value' | 'Slider & Input Field' | 'Slider Only' => {
+export const getShowSliderValuesModeFromStore = ():
+  | 'Slider & Show Value'
+  | 'Slider & Input Field'
+  | 'Slider Only' => {
   return deviceStore.get('settings')?.ShowSliderValuesMode;
 };
 

@@ -105,9 +105,7 @@ export const LightingControl = (props: AdvancedControlProps) => {
                 }
               }}
               options={options as any}
-              value={(options as any).find(
-                (p: any) => valArr[0] === p.value,
-              )}
+              value={(options as any).find((p: any) => valArr[0] === p.value)}
             />
           </Detail>
         </ControlRow>

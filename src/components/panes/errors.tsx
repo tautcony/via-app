@@ -31,7 +31,7 @@ import {
   CategoryIconContainer,
 } from './grid';
 import {Pane} from './pane';
-import { useTranslation } from 'react-i18next';
+import {useTranslation} from 'react-i18next';
 
 const Container = styled.div`
   display: flex;

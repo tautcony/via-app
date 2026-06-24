@@ -83,11 +83,7 @@ export const KeyGroup: React.FC<KeyGroupProps<React.MouseEvent>> = (props) => {
         skipFontCheck,
       );
       return k.d ? null : (
-        <Keycap
-          key={key}
-          {...getComboKeyProps(k)}
-          {...keycapProps}
-        />
+        <Keycap key={key} {...getComboKeyProps(k)} {...keycapProps} />
       );
     });
   }, [

@@ -60,7 +60,10 @@ const settingsSlice = createSlice({
       state.showDesignTab = action.payload;
       setSettings(state);
     },
-    setShowDesignTabConfirmationNotice: (state, action: PayloadAction<boolean>) => {
+    setShowDesignTabConfirmationNotice: (
+      state,
+      action: PayloadAction<boolean>,
+    ) => {
       state.showDesignTabConfirmationNotice = action.payload;
     },
     toggleThemeMode: (state) => {

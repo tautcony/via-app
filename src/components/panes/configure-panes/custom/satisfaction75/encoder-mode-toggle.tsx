@@ -65,7 +65,9 @@ export const EncoderModeToggle: React.FC<Props> = ({
   return (
     <CenteredColumnDiv>
       <h3>{t('Enabled Encoder Modes:')}</h3>
-      <p>{t('Only the selected encoder modes will be available on the keyboard')}</p>
+      <p>
+        {t('Only the selected encoder modes will be available on the keyboard')}
+      </p>
       <ColumnDiv>
         {Object.entries(MODES).map(([key, value]) => (
           <label

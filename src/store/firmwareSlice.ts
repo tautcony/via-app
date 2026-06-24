@@ -52,13 +52,14 @@ export const loadFirmwareVersion =
 
     try {
       const result = await api.getKeyboardValue(
-        KeyboardValue. FIRMWARE_VERSION,
+        KeyboardValue.FIRMWARE_VERSION,
         [],
         4, // Read 4 bytes for 32-bit value
       );
 
       // Parse 32-bit value from 4 bytes (big-endian)
-      const version = (result[0] << 24) | (result[1] << 16) | (result[2] << 8) | result[3];
+      const version =
+        (result[0] << 24) | (result[1] << 16) | (result[2] << 8) | result[3];
 
       dispatch(updateFirmwareVersion({devicePath: path, version}));
     } catch (e) {

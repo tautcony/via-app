@@ -68,10 +68,10 @@ export const AccentRange: React.FC<
     displayMode === 'Slider Only'
       ? 0
       : displayMode === 'Slider & Show Value'
-      ? 1
-      : displayMode === 'Slider & Input Field'
-      ? 2
-      : 0;
+        ? 1
+        : displayMode === 'Slider & Input Field'
+          ? 2
+          : 0;
 
   const [currentValue, setCurrentValue] = useState<number>(
     Number(props.defaultValue || props.value || props.min || 0),

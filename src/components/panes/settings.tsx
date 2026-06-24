@@ -166,7 +166,8 @@ export const Settings = () => {
                   defaultValue={showSliderModeDefaultValue}
                   options={ShowSliderModeOptions}
                   onChange={(option: any) => {
-                    option && dispatch(updateShowSliderValuesMode(option.value));
+                    option &&
+                      dispatch(updateShowSliderValuesMode(option.value));
                   }}
                 />
               </Detail>
@@ -227,7 +228,7 @@ export const Settings = () => {
             confirmLabel="OK"
           >
             {t(
-              "You didn't click \"Confirm\". To enable the Design tab, you must confirm first.",
+              'You didn\'t click "Confirm". To enable the Design tab, you must confirm first.',
             )}
           </MessageDialog>
           {showDiagnostics && selectedDevice ? (
